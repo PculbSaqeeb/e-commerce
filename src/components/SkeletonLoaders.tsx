@@ -3,7 +3,7 @@ import Skeleton from './Skeleton';
 
 
 export const ProductSkeleton = () => (
-  <div className="bg-white p-6 rounded-3xl border shadow-sm flex flex-col h-full">
+  <div className="bg-white dark:bg-gray-800 p-6 rounded-3xl border shadow-sm flex flex-col h-full">
     <Skeleton height="16rem" borderRadius="1rem" className="mb-4" />
     <div className="flex-grow">
       <Skeleton width="80%" height="1.5rem" className="mb-2" />
@@ -18,12 +18,12 @@ export const ProductSkeleton = () => (
 );
 
 export const DetailSkeleton = () => (
-  <div className="bg-gray-50 min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+  <div className="bg-gray-50 dark:bg-gray-800 min-h-screen py-12 px-4 sm:px-6 lg:px-8">
     <div className="max-w-7xl mx-auto">
       <Skeleton width="12rem" height="1.5rem" className="mb-8" />
-      <div className="bg-white rounded-3xl shadow-sm border overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border overflow-hidden">
         <div className="grid grid-cols-1 md:grid-cols-2">
-          <div className="p-8 aspect-square flex items-center justify-center bg-gray-50">
+          <div className="p-8 aspect-square flex items-center justify-center bg-gray-50 dark:bg-gray-800">
             <Skeleton width="100%" height="100%" borderRadius="1.5rem" />
           </div>
           <div className="p-8 md:p-12 flex flex-col justify-center">

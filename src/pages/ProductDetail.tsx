@@ -43,11 +43,11 @@ export default function ProductDetail() {
 
   if (error || !product) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-4 text-center">
-        <div className="bg-white p-8 rounded-xl shadow-sm border max-w-md">
-          <h2 className="text-2xl font-bold text-red-600 mb-4 font-sans">Oops!</h2>
-          <p className="text-gray-600 mb-6">{error || 'Product not found'}</p>
-          <Link to="/" className="inline-flex items-center text-blue-600 hover:underline">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 dark:bg-gray-950 p-4 text-center transition-colors">
+        <div className="bg-white dark:bg-gray-900 p-8 rounded-xl shadow-sm border dark:border-gray-800 max-w-md">
+          <h2 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-4 font-sans">Oops!</h2>
+          <p className="text-gray-600 dark:text-gray-400 mb-6">{error || 'Product not found'}</p>
+          <Link to="/" className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:underline">
             <ArrowLeft className="mr-2" size={20} />
             Back to Home
           </Link>
@@ -57,20 +57,20 @@ export default function ProductDetail() {
   }
 
   return (
-    <div className="bg-gray-50 min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <div className="bg-gray-50 dark:bg-gray-950 min-h-screen py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
-        <Link to="/" className="inline-flex items-center text-gray-600 mb-8 hover:text-blue-600 transition-colors">
+        <Link to="/" className="inline-flex items-center text-gray-600 dark:text-gray-400 mb-8 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
           <ArrowLeft className="mr-2" size={20} />
           Back to Products
         </Link>
 
-        <div className="bg-white rounded-3xl shadow-sm border overflow-hidden">
+        <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-sm border dark:border-gray-800 overflow-hidden transition-colors">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-            <div className="bg-gray-100 flex items-center justify-center p-8">
+            <div className="bg-gray-100 dark:bg-gray-800 flex items-center justify-center p-8">
               <img 
                 src={product.images[0]} 
                 alt={product.title} 
-                className="w-full max-w-md h-auto object-contain rounded-2xl mix-blend-multiply transition-transform hover:scale-105 duration-500"
+                className="w-full max-w-md h-auto object-contain rounded-2xl mix-blend-multiply dark:mix-blend-normal dark:opacity-90 transition-transform hover:scale-105 duration-500"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/assets/fallback-image.png';
                 }}
@@ -79,20 +79,20 @@ export default function ProductDetail() {
 
             <div className="p-8 md:p-12 flex flex-col justify-center">
               <div className="mb-6">
-                <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider mb-4">
+                <span className="inline-block px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4">
                   {product.category.name}
                 </span>
-                <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-4 leading-tight">
+                <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">
                   {product.title}
                 </h1>
 
-                <p className="text-3xl font-bold text-blue-600 mb-6 font-sans">
+                <p className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-6 font-sans">
                   ${product.price.toLocaleString()}
                 </p>
                 
-                <div className="border-t border-b py-6 mb-8">
-                  <h3 className="text-lg font-bold text-gray-800 mb-2">Description</h3>
-                  <p className="text-gray-600 leading-relaxed text-base">
+                <div className="border-t border-b dark:border-gray-800 py-6 mb-8">
+                  <h3 className="text-lg font-bold text-gray-800 dark:text-gray-200 mb-2">Description</h3>
+                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-base">
                     {product.description}
                   </p>
                 </div>
@@ -104,7 +104,7 @@ export default function ProductDetail() {
                       navigate('/cart');
                     }
                   }}
-                  className="w-full bg-blue-600 text-white py-4 px-8 rounded-2xl font-bold text-lg hover:bg-blue-700 active:scale-[0.98] transition-all flex items-center justify-center space-x-3 shadow-lg shadow-blue-200"
+                  className="w-full bg-blue-600 text-white py-4 px-8 rounded-2xl font-bold text-lg hover:bg-blue-700 dark:hover:bg-blue-500 active:scale-[0.98] transition-all flex items-center justify-center space-x-3 shadow-lg shadow-blue-200 dark:shadow-none"
                 >
                   <ShoppingCart size={24} />
                   <span>Add to My Cart</span>

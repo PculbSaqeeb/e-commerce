@@ -1,13 +1,14 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { ShoppingCart, Home } from 'lucide-react';
+import { ShoppingCart, Home, Sun, Moon } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useTheme } from '../context/ThemeContext';
+import { Link } from 'react-router-dom';
 
 export default function Header() {
   const { totalItems } = useCart();
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <header className="bg-white border-b sticky top-0 z-50">
+    <header className="bg-white dark:bg-gray-900 border-b dark:border-gray-800 sticky top-0 z-50 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
@@ -17,16 +18,24 @@ export default function Header() {
             </Link>
           </div>
           
-          <nav className="flex items-center gap-6">
+          <nav className="flex items-center gap-4 sm:gap-6">
+            <button 
+              onClick={toggleTheme}
+              className="p-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-yellow-400 hover:scale-110 transition-all flex items-center justify-center"
+              aria-label="Toggle Theme"
+            >
+              {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+            </button>
+
             <Link 
               to="/" 
-              className="text-gray-600 hover:text-blue-600 font-medium transition-colors"
+              className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors"
             >
               Home
             </Link>
             <Link 
               to="/cart" 
-              className="text-gray-600 hover:text-blue-600 font-medium transition-colors flex items-center gap-1 relative"
+              className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors flex items-center gap-1 relative"
             >
               <div className="relative">
                 <ShoppingCart size={20} />
@@ -36,7 +45,7 @@ export default function Header() {
                   </span>
                 )}
               </div>
-              <span>Cart</span>
+              <span className="hidden sm:inline">Cart</span>
             </Link>
           </nav>
         </div>
