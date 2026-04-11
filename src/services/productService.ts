@@ -3,11 +3,14 @@ import { Product, Category } from '../types/product';
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const productService = {
-  getProducts: async (categoryId?: number): Promise<Product[]> => {
+  getProducts: async (categoryId?: number, offset: number = 0, limit: number = 9): Promise<Product[]> => {
     try {
-      const url = categoryId 
-        ? `${BASE_URL}/products?categoryId=${categoryId}` 
-        : `${BASE_URL}/products?limit=50`;
+      // Build the URL with pagination and optional category filtering
+      let url = `${BASE_URL}/products?offset=${offset}&limit=${limit}`;
+      
+      if (categoryId) {
+        url += `&categoryId=${categoryId}`;
+      }
         
       const response = await fetch(url);
       
