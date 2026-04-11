@@ -3,6 +3,7 @@ import { Product, Category } from '../types/product';
 import { productService } from '../services/productService';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Filter, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ProductSkeleton } from '../components/SkeletonLoaders';
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -189,8 +190,10 @@ export default function Home() {
         </h2>
         
         {loading && (
-          <div className="flex justify-center items-center py-20">
-            <p className="text-xl text-gray-600">Loading products...</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-10">
+            {[...Array(9)].map((_, i) => (
+              <ProductSkeleton key={i} />
+            ))}
           </div>
         )}
 
