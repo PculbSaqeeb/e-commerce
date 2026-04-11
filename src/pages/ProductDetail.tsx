@@ -1,12 +1,15 @@
-import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Product } from '../types/product';
 import { productService } from '../services/productService';
 import { ArrowLeft, ShoppingCart, Star } from 'lucide-react';
+import { useCart } from '../context/CartContext';
 
 export default function ProductDetail() {
   // Get the product ID from the URL params
   const { id } = useParams<{ id: string }>();
+  const { addToCart } = useCart();
+  const navigate = useNavigate();
   
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -97,7 +100,15 @@ export default function ProductDetail() {
                   </p>
                 </div>
 
-                <button className="w-full bg-blue-600 text-white py-4 px-8 rounded-2xl font-bold text-lg hover:bg-blue-700 flex items-center justify-center space-x-3 shadow-lg shadow-blue-200">
+                <button 
+                  onClick={() => {
+                    if (product) {
+                      addToCart(product);
+                      navigate('/cart');
+                    }
+                  }}
+                  className="w-full bg-blue-600 text-white py-4 px-8 rounded-2xl font-bold text-lg hover:bg-blue-700 active:scale-[0.98] transition-all flex items-center justify-center space-x-3 shadow-lg shadow-blue-200"
+                >
                   <ShoppingCart size={24} />
                   <span>Add to My Cart</span>
                 </button>
