@@ -119,15 +119,15 @@ export default function Home() {
   });
 
   return (
-    <div className="bg-gray-50 min-h-screen">
+    <div className="bg-gray-50 dark:bg-gray-950 min-h-screen transition-colors duration-300">
       <div className="relative text-white min-h-[400px] flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
             src="/assets/banner-image.png" 
             alt="Banner-image" 
-            className="w-full h-full object-cover  opacity-80"
+            className="w-full h-full object-cover opacity-80"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 dark:from-blue-950/90 to-transparent" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 relative z-10 text-center">
@@ -147,13 +147,15 @@ export default function Home() {
 
       <main id="shop-main" className="max-w-7xl mx-auto py-12 px-4">
         {/* Filter & Sort Bar */}
-        <div className="bg-white p-4 rounded-3xl shadow-sm border mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-white dark:bg-gray-900 p-4 rounded-3xl shadow-sm border dark:border-gray-800 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-colors">
           {/* Categories */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
             <button 
               onClick={() => handleCategoryClick(null)}
               className={`px-5 py-2 rounded-full text-sm font-bold transition-all whitespace-nowrap ${
-                !currentCategorySlug ? 'bg-blue-600 text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                !currentCategorySlug 
+                  ? 'bg-blue-600 text-white shadow-md' 
+                  : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
               }`}
             >
               All Products
@@ -163,7 +165,9 @@ export default function Home() {
                 key={cat.id}
                 onClick={() => handleCategoryClick(cat)}
                 className={`px-5 py-2 rounded-full text-sm font-bold transition-all whitespace-nowrap ${
-                  currentCategorySlug === (cat.slug || slugify(cat.name)) ? 'bg-blue-600 text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  currentCategorySlug === (cat.slug || slugify(cat.name)) 
+                    ? 'bg-blue-600 text-white shadow-md' 
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
                 }`}
               >
                 {cat.name}
@@ -173,13 +177,13 @@ export default function Home() {
 
           {/* Sort Dropdown */}
           <div className="flex items-center gap-3 min-w-[200px]">
-            <span className="text-gray-500 font-bold text-sm whitespace-nowrap flex items-center gap-1">
+            <span className="text-gray-500 dark:text-gray-400 font-bold text-sm whitespace-nowrap flex items-center gap-1">
               <Filter size={16} /> Sort by:
             </span>
             <select 
               value={currentSort}
               onChange={handleSortChange}
-              className="bg-gray-50 border-none rounded-xl px-4 py-2 text-sm font-bold text-gray-700 focus:ring-2 focus:ring-blue-600 cursor-pointer w-full"
+              className="bg-gray-50 dark:bg-gray-800 border-none rounded-xl px-4 py-2 text-sm font-bold text-gray-700 dark:text-gray-200 focus:ring-2 focus:ring-blue-600 cursor-pointer w-full transition-colors"
             >
               <option value="default">Default</option>
               <option value="price-low">Price: Low to High</option>
@@ -188,7 +192,7 @@ export default function Home() {
           </div>
         </div>
 
-        <h2 className="text-3xl font-extrabold mb-8 text-gray-900 border-l-4 border-blue-600 pl-4">
+        <h2 className="text-3xl font-extrabold mb-8 text-gray-900 dark:text-white border-l-4 border-blue-600 pl-4">
           {currentCategorySlug ? categories.find(c => (c.slug || slugify(c.name)) === currentCategorySlug)?.name : 'Featured Products'}
         </h2>
         
@@ -202,7 +206,7 @@ export default function Home() {
 
         {/* Error State */}
         {error && (
-          <div className="bg-red-50 text-red-600 p-4 rounded-lg text-center my-8 shadow-sm">
+          <div className="bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 p-4 rounded-lg text-center my-8 shadow-sm">
              {error}
           </div>
         )}
@@ -210,18 +214,18 @@ export default function Home() {
         {!loading && !error && (
           <>
             {sortedProducts.length === 0 ? (
-              <div className="text-center py-20 bg-white rounded-3xl border">
-                <p className="text-xl text-gray-400 font-bold">No products found in this category.</p>
+              <div className="text-center py-20 bg-white dark:bg-gray-900 rounded-3xl border dark:border-gray-800">
+                <p className="text-xl text-gray-400 dark:text-gray-500 font-bold">No products found in this category.</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {sortedProducts.map((product) => (
-                  <div key={product.id} className="bg-white p-6 rounded-3xl shadow-sm border flex flex-col group hover:shadow-xl transition-all duration-300">
-                    <Link to={`/product/${product.id}`} className="w-full h-64 bg-gray-50 mb-4 rounded-2xl overflow-hidden block">
+                  <div key={product.id} className="bg-white dark:bg-gray-900 p-6 rounded-3xl shadow-sm border dark:border-gray-800 flex flex-col group hover:shadow-xl dark:hover:shadow-blue-900/20 transition-all duration-300">
+                    <Link to={`/product/${product.id}`} className="w-full h-64 bg-gray-50 dark:bg-gray-800 mb-4 rounded-2xl overflow-hidden block">
                       <img 
                         src={product.images[0]} 
                         alt={product.title} 
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 dark:opacity-90"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = '/assets/fallback-image.png';
                         }}
@@ -229,21 +233,21 @@ export default function Home() {
                     </Link>
                     <div className="flex-grow">
                       <Link to={`/product/${product.id}`} className="block">
-                        <h3 className="text-xl font-bold mb-2 truncate group-hover:text-blue-600 transition-colors">
+                        <h3 className="text-xl font-bold mb-2 truncate text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                           {product.title}
                         </h3>
                       </Link>
-                      <p className="text-gray-600 mb-4 line-clamp-2 text-sm leading-relaxed">
+                      <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 text-sm leading-relaxed">
                         {product.description}
                       </p>
                     </div>
-                    <div className="flex justify-between items-center mt-4 pt-4 border-t">
-                      <span className="text-2xl font-bold text-blue-600">
+                    <div className="flex justify-between items-center mt-4 pt-4 border-t dark:border-gray-800">
+                      <span className="text-2xl font-bold text-blue-600 dark:text-blue-400">
                         ${product.price}
                       </span>
                       <Link 
                         to={`/product/${product.id}`} 
-                        className="bg-blue-600 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors"
+                        className="bg-blue-600 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-blue-700 dark:hover:bg-blue-500 transition-colors"
                       >
                         VIEW DETAILS
                       </Link>
@@ -259,7 +263,7 @@ export default function Home() {
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
-                  className="p-2 rounded-xl border bg-white text-gray-600 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                  className="p-2 rounded-xl border dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                 >
                   <ChevronLeft size={24} />
                 </button>
@@ -274,7 +278,7 @@ export default function Home() {
                         className={`w-10 h-10 rounded-xl font-bold transition-all ${
                           currentPage === pageNum
                             ? 'bg-blue-600 text-white shadow-lg'
-                            : 'bg-white text-gray-600 border hover:bg-gray-50'
+                            : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 border dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800'
                         }`}
                       >
                         {pageNum}
@@ -286,7 +290,7 @@ export default function Home() {
                 <button
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={currentPage >= Math.ceil(totalItems / ITEMS_PER_PAGE)}
-                  className="p-2 rounded-xl border bg-white text-gray-600 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                  className="p-2 rounded-xl border dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                 >
                   <ChevronRight size={24} />
                 </button>

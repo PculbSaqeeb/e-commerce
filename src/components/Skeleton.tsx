@@ -20,7 +20,7 @@ export default function Skeleton({ className = '', width, height, borderRadius =
 
   return (
     <div 
-      className={`animate-pulse bg-gray-200/60 ${className}`} 
+      className={`animate-pulse bg-gray-200/60 dark:bg-gray-400/60 ${className}`} 
       style={style}
     />
   );
