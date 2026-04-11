@@ -43,3 +43,17 @@ export const DetailSkeleton = () => (
     </div>
   </div>
 );
+
+export const CategorySkeleton = () => (
+  <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
+    {[...Array(7)].map((_, i) => (
+      <Skeleton 
+        key={i} 
+        width={80 + Math.random() * 40} 
+        height="2.5rem" 
+        borderRadius="9999px" 
+        className="flex-shrink-0"
+      />
+    ))}
+  </div>
+);

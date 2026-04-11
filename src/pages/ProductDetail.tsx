@@ -59,40 +59,40 @@ export default function ProductDetail() {
   return (
     <div className="bg-gray-50 dark:bg-gray-950 min-h-screen py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
-        <Link to="/" className="inline-flex items-center text-gray-600 dark:text-gray-400 mb-8 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+        <Link to="/" className="inline-flex items-center text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium">
           <ArrowLeft className="mr-2" size={20} />
           Back to Products
         </Link>
 
-        <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-sm border dark:border-gray-800 overflow-hidden transition-colors">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-            <div className="bg-gray-100 dark:bg-gray-800 flex items-center justify-center p-8">
+        <div className="bg-white dark:bg-gray-900 rounded-[2rem] sm:rounded-[3rem] shadow-sm border dark:border-gray-800 overflow-hidden transition-colors">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
+            <div className="bg-gray-100 dark:bg-gray-800 flex items-center justify-center p-6 sm:p-10 lg:p-16">
               <img 
                 src={product.images[0]} 
                 alt={product.title} 
-                className="w-full max-w-md h-auto object-contain rounded-2xl mix-blend-multiply dark:mix-blend-normal dark:opacity-90 transition-transform hover:scale-105 duration-500"
+                className="w-full max-w-sm sm:max-w-md lg:max-w-full h-auto object-contain rounded-2xl mix-blend-multiply dark:mix-blend-normal dark:opacity-90 transition-transform hover:scale-105 duration-500"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/assets/fallback-image.png';
                 }}
               />
             </div>
 
-            <div className="p-8 md:p-12 flex flex-col justify-center">
-              <div className="mb-6">
-                <span className="inline-block px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4">
+            <div className="p-6 sm:p-10 lg:p-16 flex flex-col justify-center">
+              <div className="max-w-xl">
+                <span className="inline-block px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-widest mb-4 sm:mb-6">
                   {product.category.name}
                 </span>
-                <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">
+                <h1 className="text-2xl sm:text-3xl lg:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">
                   {product.title}
                 </h1>
 
-                <p className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-6 font-sans">
+                <p className="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400 mb-6 sm:mb-8 font-sans">
                   ${product.price.toLocaleString()}
                 </p>
                 
-                <div className="border-t border-b dark:border-gray-800 py-6 mb-8">
-                  <h3 className="text-lg font-bold text-gray-800 dark:text-gray-200 mb-2">Description</h3>
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-base">
+                <div className="border-t border-b dark:border-gray-800 py-6 sm:py-8 mb-8 sm:mb-10">
+                  <h3 className="text-lg font-bold text-gray-800 dark:text-gray-200 mb-3">Description</h3>
+                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm sm:text-base">
                     {product.description}
                   </p>
                 </div>
@@ -104,7 +104,7 @@ export default function ProductDetail() {
                       navigate('/cart');
                     }
                   }}
-                  className="w-full bg-blue-600 text-white py-4 px-8 rounded-2xl font-bold text-lg hover:bg-blue-700 dark:hover:bg-blue-500 active:scale-[0.98] transition-all flex items-center justify-center space-x-3 shadow-lg shadow-blue-200 dark:shadow-none"
+                  className="w-full bg-blue-600 text-white py-4 sm:py-5 px-8 rounded-2xl font-bold text-lg hover:bg-blue-700 dark:hover:bg-blue-500 active:scale-[0.98] transition-all flex items-center justify-center space-x-3 shadow-lg shadow-blue-200 dark:shadow-none"
                 >
                   <ShoppingCart size={24} />
                   <span>Add to My Cart</span>
