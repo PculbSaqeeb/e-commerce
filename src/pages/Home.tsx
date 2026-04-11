@@ -135,14 +135,14 @@ export default function Home() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 relative z-10 text-center">
-          <div className="max-w-2xl mx-auto">
-            <h1 className="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">
+          <div className="max-w-3xl mx-auto">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-extrabold mb-6 leading-tight drop-shadow-md">
               Welcome to E-Shop
             </h1>
-            <p className="text-xl opacity-90 mb-8 max-w-lg mx-auto">
+            <p className="text-lg sm:text-xl opacity-90 mb-10 max-w-lg mx-auto leading-relaxed">
               Find the best products at the best prices. Discover our curated collection of high-quality items.
             </p>
-            <button className="bg-white text-blue-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition-all hover:scale-105 shadow-lg">
+            <button className="bg-white text-blue-600 px-10 py-4 rounded-2xl font-bold hover:bg-gray-100 transition-all hover:scale-105 shadow-xl active:scale-95">
               Shop Now
             </button>
           </div>
@@ -226,7 +226,7 @@ export default function Home() {
                 <p className="text-xl text-gray-400 dark:text-gray-500 font-bold">No products found in this category.</p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                 {sortedProducts.map((product) => (
                   <div key={product.id} className="bg-white dark:bg-gray-900 p-6 rounded-3xl shadow-sm border dark:border-gray-800 flex flex-col group hover:shadow-xl dark:hover:shadow-blue-900/20 transition-all duration-300">
                     <Link to={`/product/${product.id}`} className="w-full h-64 bg-gray-50 dark:bg-gray-800 mb-4 rounded-2xl overflow-hidden block">
@@ -267,40 +267,66 @@ export default function Home() {
 
             {/* Pagination Controls */}
             {totalItems > ITEMS_PER_PAGE && (
-              <div className="mt-16 flex justify-center items-center gap-4">
+              <div className="mt-16 flex flex-wrap justify-center items-center gap-3 sm:gap-4 pb-10">
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
-                  className="p-2 rounded-xl border dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                  className="p-3 rounded-2xl border dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-sm"
+                  aria-label="Previous Page"
                 >
-                  <ChevronLeft size={24} />
+                  <ChevronLeft size={20} />
                 </button>
 
-                <div className="flex items-center gap-2">
-                  {[...Array(Math.ceil(totalItems / ITEMS_PER_PAGE))].map((_, i) => {
-                    const pageNum = i + 1;
-                    return (
-                      <button
-                        key={pageNum}
-                        onClick={() => handlePageChange(pageNum)}
-                        className={`w-10 h-10 rounded-xl font-bold transition-all ${
-                          currentPage === pageNum
-                            ? 'bg-blue-600 text-white shadow-lg'
-                            : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 border dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800'
-                        }`}
-                      >
-                        {pageNum}
-                      </button>
-                    );
-                  })}
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  {(() => {
+                    const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+                    const pages = [];
+                    const halfVisible = 1; // Number of neighbors to show around current page
+
+                    for (let i = 1; i <= totalPages; i++) {
+                      // Always show first and last page
+                      // Always show current page and its immediate neighbors
+                      if (
+                        i === 1 || 
+                        i === totalPages || 
+                        (i >= currentPage - halfVisible && i <= currentPage + halfVisible)
+                      ) {
+                        pages.push(
+                          <button
+                            key={i}
+                            onClick={() => handlePageChange(i)}
+                            className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl font-bold transition-all text-sm sm:text-base border ${
+                              currentPage === i
+                                ? 'bg-blue-600 text-white shadow-md border-blue-600'
+                                : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800'
+                            }`}
+                          >
+                            {i}
+                          </button>
+                        );
+                      } else if (
+                        i === currentPage - halfVisible - 1 || 
+                        i === currentPage + halfVisible + 1
+                      ) {
+                        // Add ellipsis
+                        pages.push(
+                          <span key={`ellipsis-${i}`} className="text-gray-400 dark:text-gray-600 px-1 font-bold">
+                            ...
+                          </span>
+                        );
+                      }
+                    }
+                    return pages;
+                  })()}
                 </div>
 
                 <button
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={currentPage >= Math.ceil(totalItems / ITEMS_PER_PAGE)}
-                  className="p-2 rounded-xl border dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                  className="p-3 rounded-2xl border dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-sm"
+                  aria-label="Next Page"
                 >
-                  <ChevronRight size={24} />
+                  <ChevronRight size={20} />
                 </button>
               </div>
             )}
