@@ -3,7 +3,7 @@ import { Product, Category } from '../types/product';
 import { productService } from '../services/productService';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Filter, ChevronLeft, ChevronRight } from 'lucide-react';
-import { ProductSkeleton, CategorySkeleton } from '../components/SkeletonLoaders';
+import { ProductSkeleton, CategorySkeleton, TitleSkeleton } from '../components/SkeletonLoaders';
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -127,8 +127,10 @@ export default function Home() {
       <div className="relative text-white min-h-[400px] flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="/assets/banner-image.png" 
-            alt="Banner-image" 
+            src="/assets/banner-image.webp" 
+            alt="Banner-image"
+            fetchPriority="high"
+            loading="eager" 
             className="w-full h-full object-cover opacity-80"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 dark:from-blue-950/90 to-transparent" />
@@ -185,10 +187,14 @@ export default function Home() {
 
           {/* Sort Dropdown */}
           <div className="flex items-center gap-3 min-w-[200px]">
-            <span className="text-gray-500 dark:text-gray-400 font-bold text-sm whitespace-nowrap flex items-center gap-1">
+            <label 
+              htmlFor="sort-select"
+              className="text-gray-500 dark:text-gray-400 font-bold text-sm whitespace-nowrap flex items-center gap-1 cursor-pointer"
+            >
               <Filter size={16} /> Sort by:
-            </span>
+            </label>
             <select 
+              id="sort-select"
               value={currentSort}
               onChange={handleSortChange}
               className="bg-gray-50 dark:bg-gray-800 border-none rounded-xl px-4 py-2 text-sm font-bold text-gray-700 dark:text-gray-200 focus:ring-2 focus:ring-blue-600 cursor-pointer w-full transition-colors"
@@ -200,9 +206,18 @@ export default function Home() {
           </div>
         </div>
 
-        <h2 className="text-3xl font-extrabold mb-8 text-gray-900 dark:text-white border-l-4 border-blue-600 pl-4">
-          {currentCategorySlug ? categories.find(c => (c.slug || slugify(c.name)) === currentCategorySlug)?.name : 'Featured Products'}
-        </h2>
+        <div className="mb-8 border-l-4 border-blue-600 pl-4 min-h-[40px] flex items-center">
+          {categoriesLoading && currentCategorySlug ? (
+            <TitleSkeleton />
+          ) : (
+            <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">
+              {currentCategorySlug 
+                ? categories.find(c => (c.slug || slugify(c.name)) === currentCategorySlug)?.name 
+                : 'Featured Products'
+              }
+            </h2>
+          )}
+        </div>
         
         {loading && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-10">
