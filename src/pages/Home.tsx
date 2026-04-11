@@ -194,7 +194,7 @@ export default function Home() {
                       <img 
                         src={product.images[0]} 
                         alt={product.title} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = '/assets/fallback-image.png';
                         }}
@@ -202,21 +202,21 @@ export default function Home() {
                     </Link>
                     <div className="flex-grow">
                       <Link to={`/product/${product.id}`} className="block">
-                    <h3 className="text-xl font-bold mb-2 truncate group-hover:text-blue-600 transition-colors">
+                        <h3 className="text-xl font-bold mb-2 truncate group-hover:text-blue-600 transition-colors">
                           {product.title}
                         </h3>
                       </Link>
-                  <p className="text-gray-600 mb-4 line-clamp-2 text-sm leading-relaxed">
+                      <p className="text-gray-600 mb-4 line-clamp-2 text-sm leading-relaxed">
                         {product.description}
                       </p>
                     </div>
-                <div className="flex justify-between items-center mt-4 pt-4 border-t">
-                  <span className="text-2xl font-bold text-blue-600">
-                    ${product.price}
+                    <div className="flex justify-between items-center mt-4 pt-4 border-t">
+                      <span className="text-2xl font-bold text-blue-600">
+                        ${product.price}
                       </span>
                       <Link 
                         to={`/product/${product.id}`} 
-                    className="bg-blue-600 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors"
+                        className="bg-blue-600 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors"
                       >
                         VIEW DETAILS
                       </Link>
