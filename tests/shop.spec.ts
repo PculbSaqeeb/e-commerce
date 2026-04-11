@@ -115,4 +115,47 @@ test.describe('E-Shop Basic Flow', () => {
     // Verify that category B replaced category A
     expect(new URL(urlA).searchParams.get('category')).not.toBe(new URL(urlB).searchParams.get('category'));
   });
+
+  // Test 7: Check Dynamic Pagination
+  test('should navigate pagination pages correctly', async ({ page }) => {
+    await page.goto('/');
+
+    // 1. Wait for products to load
+    await expect(page.getByText('VIEW DETAILS').first()).toBeVisible();
+
+    // 2. Check if the pagination bar exists (since we have > 9 items in "All Products")
+    const nextButton = page.locator('button:has(svg.lucide-chevron-right)');
+    await expect(nextButton).toBeVisible();
+
+    // 3. Click Page 2
+    const page2Button = page.getByRole('button', { name: '2', exact: true });
+    if (await page2Button.isVisible()) {
+      await page2Button.click();
+      // Verify URL
+      await expect(page).toHaveURL(/.*page=2/);
+      // Wait for scroll/load
+      await page.waitForTimeout(500);
+      await expect(page.getByText('VIEW DETAILS').first()).toBeVisible();
+    }
+  });
+
+  // Test 8: Check Pagination Reset on Category Change
+  test('should reset to page 1 when category is changed', async ({ page }) => {
+    // 1. Start on Page 1
+    await page.goto('/');
+    
+    // 2. Go to Page 2
+    const page2Button = page.getByRole('button', { name: '2', exact: true });
+    if (await page2Button.isVisible()) {
+      await page2Button.click();
+      await expect(page).toHaveURL(/.*page=2/);
+
+      // 3. Change category
+      const categoryButtons = page.locator('main').locator('button');
+      await categoryButtons.nth(1).click();
+
+      // 4. Verify URL reset to page=1
+      await expect(page).toHaveURL(/.*page=1/);
+    }
+  });
 });
