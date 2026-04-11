@@ -7,11 +7,15 @@ import ProductDetail from './pages/ProductDetail';
 import { CartProvider } from './context/CartContext';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import ScrollToTop from './components/ScrollToTop';
+import ScrollToTopButton from './components/ScrollToTopButton';
 
 export default function App() {
   return (
     <CartProvider>
       <div className="min-h-screen flex flex-col">
+        <ScrollToTop />
+        <ScrollToTopButton />
         <Header />
         
         <div className="flex-grow">
