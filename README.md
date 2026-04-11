@@ -97,10 +97,21 @@ pnpm test:e2e:ui    # Visual interaction mode
 
 ---
 
-## 📂 Project Structure
+## 📂 Project Anatomy
 
-- `src/components`: Glassmorphic UI components, Skeleton loaders, and Layout elements.
-- `src/context`: Global state (Cart, Theme) with persistence logic.
-- `src/pages`: Feature-rich pages (Home, Cart, ProductDetail).
-- `src/services`: API abstraction layer (Platzi Fake Store API).
-- `vercel.json`: Production deployment and routing configuration.
+e-commerce/
+├── public/                 # Static assets (Favicons)
+│   └── assets/             # Global high-resolution images
+├── src/
+│   ├── components/         # Modular UI (Headers, Modals, Skeletons)
+│   ├── context/            # Global State (Cart & Theme Persistence)
+│   ├── pages/              # Primary Views (Home, Cart, ProductDetail)
+│   ├── services/           # Data Layer (API fetching logic)
+│   ├── types/              # Centralized TypeScript definitions
+│   ├── App.tsx             # Main routing & layout configuration
+│   ├── main.tsx            # React entry point
+│   └── index.css           # Global styles & Tailwind base
+├── tests/                  # Playwright E2E test suite
+├── vercel.json             # Production SPA routing rules
+├── tailwind.config.cjs     # Design system tokens
+└── tsconfig.json           # TypeScript configuration
