@@ -35,10 +35,11 @@ export default function Header() {
             </Link>
             <Link 
               to="/cart" 
+              aria-label={`View cart with ${totalItems} items`}
               className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors flex items-center gap-1 relative"
             >
               <div className="relative">
-                <ShoppingCart size={20} />
+                <ShoppingCart size={20} aria-hidden="true"/>
                 {totalItems > 0 && (
                   <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">
                     {totalItems}
