@@ -1,18 +1,58 @@
 import React, { useEffect, useState } from 'react';
-import { Product } from '../types/product';
+import { Product, Category } from '../types/product';
 import { productService } from '../services/productService';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Filter } from 'lucide-react';
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
+  const [searchParams, setSearchParams] = useSearchParams();
+  
+  const currentCategorySlug = searchParams.get('category'); 
+  const currentSort = searchParams.get('sort') || 'default';
+
+  const slugify = (text: string) => {
+    return text
+      .toLowerCase()
+      .replace(/[^\w\s-]/g, '')
+      .replace(/[\s_-]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  };
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const data = await productService.getCategories();
+        const categoriesWithSlugs = data.slice(0, 6).map(cat => ({
+          ...cat,
+          slug: cat.slug || slugify(cat.name)
+        }));
+        setCategories(categoriesWithSlugs);
+      } catch (err) {
+        console.error('Failed to fetch categories:', err);
+      }
+    };
+    fetchCategories();
+  }, []);
+
   useEffect(() => {
     const fetchProducts = async () => {
+      if (categories.length === 0 && currentCategorySlug) return;
+
       try {
         setLoading(true);
-        const data = await productService.getProducts();
+        
+        let categoryId: number | undefined = undefined;
+        if (currentCategorySlug) {
+          const matchedCategory = categories.find(c => c.slug === currentCategorySlug);
+          categoryId = matchedCategory?.id;
+        }
+
+        const data = await productService.getProducts(categoryId);
         setProducts(data);
         setError(null);
       } catch (err) {
@@ -24,7 +64,35 @@ export default function Home() {
     };
 
     fetchProducts();
-  }, []);
+  }, [currentCategorySlug, categories]); 
+
+  const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const value = e.target.value;
+    const newParams = new URLSearchParams(searchParams);
+    if (value === 'default') {
+      newParams.delete('sort');
+    } else {
+      newParams.set('sort', value);
+    }
+    setSearchParams(newParams);
+  };
+
+  const handleCategoryClick = (category: Category | null) => {
+    const newParams = new URLSearchParams(searchParams);
+    if (category === null) {
+      newParams.delete('category');
+    } else {
+      newParams.set('category', category.slug || slugify(category.name));
+    }
+    setSearchParams(newParams);
+  };
+
+  const sortedProducts = [...products].sort((a, b) => {
+    if (currentSort === 'price-low') return a.price - b.price;
+    if (currentSort === 'price-high') return b.price - a.price;
+    return 0; 
+  });
+
   return (
     <div className="bg-gray-50 min-h-screen">
       <div className="relative text-white min-h-[400px] flex items-center overflow-hidden">
@@ -53,9 +121,52 @@ export default function Home() {
       </div>
 
       <main className="max-w-7xl mx-auto py-12 px-4">
-        <h2 className="text-3xl font-bold mb-8 text-gray-800">Featured Products</h2>
+        {/* Filter & Sort Bar */}
+        <div className="bg-white p-4 rounded-3xl shadow-sm border mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          {/* Categories */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
+            <button 
+              onClick={() => handleCategoryClick(null)}
+              className={`px-5 py-2 rounded-full text-sm font-bold transition-all whitespace-nowrap ${
+                !currentCategorySlug ? 'bg-blue-600 text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              }`}
+            >
+              All Products
+            </button>
+            {categories.map((cat) => (
+              <button 
+                key={cat.id}
+                onClick={() => handleCategoryClick(cat)}
+                className={`px-5 py-2 rounded-full text-sm font-bold transition-all whitespace-nowrap ${
+                  currentCategorySlug === (cat.slug || slugify(cat.name)) ? 'bg-blue-600 text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
+
+          {/* Sort Dropdown */}
+          <div className="flex items-center gap-3 min-w-[200px]">
+            <span className="text-gray-500 font-bold text-sm whitespace-nowrap flex items-center gap-1">
+              <Filter size={16} /> Sort by:
+            </span>
+            <select 
+              value={currentSort}
+              onChange={handleSortChange}
+              className="bg-gray-50 border-none rounded-xl px-4 py-2 text-sm font-bold text-gray-700 focus:ring-2 focus:ring-blue-600 cursor-pointer w-full"
+            >
+              <option value="default">Default</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <h2 className="text-3xl font-extrabold mb-8 text-gray-900 border-l-4 border-blue-600 pl-4">
+          {currentCategorySlug ? categories.find(c => (c.slug || slugify(c.name)) === currentCategorySlug)?.name : 'Featured Products'}
+        </h2>
         
-        {/* Loading State */}
         {loading && (
           <div className="flex justify-center items-center py-20">
             <p className="text-xl text-gray-600">Loading products...</p>
@@ -65,48 +176,56 @@ export default function Home() {
         {/* Error State */}
         {error && (
           <div className="bg-red-50 text-red-600 p-4 rounded-lg text-center my-8 shadow-sm">
-            {error}
+             {error}
           </div>
         )}
 
         {!loading && !error && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {products.map((product) => (
-              <div key={product.id} className="bg-white p-6 rounded-3xl shadow-sm border flex flex-col group hover:shadow-xl transition-all duration-300">
-                <Link to={`/product/${product.id}`} className="w-full h-64 bg-gray-50 mb-4 rounded-2xl overflow-hidden block">
-                  <img 
-                    src={product.images[0]} 
-                    alt={product.title} 
+          <>
+            {sortedProducts.length === 0 ? (
+              <div className="text-center py-20 bg-white rounded-3xl border">
+                <p className="text-xl text-gray-400 font-bold">No products found in this category.</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {sortedProducts.map((product) => (
+                  <div key={product.id} className="bg-white p-6 rounded-3xl shadow-sm border flex flex-col group hover:shadow-xl transition-all duration-300">
+                    <Link to={`/product/${product.id}`} className="w-full h-64 bg-gray-50 mb-4 rounded-2xl overflow-hidden block">
+                      <img 
+                        src={product.images[0]} 
+                        alt={product.title} 
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/assets/fallback-image.png';
-                    }}
-                  />
-                </Link>
-                <div className="flex-grow">
-                  <Link to={`/product/${product.id}`} className="block">
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = '/assets/fallback-image.png';
+                        }}
+                      />
+                    </Link>
+                    <div className="flex-grow">
+                      <Link to={`/product/${product.id}`} className="block">
                     <h3 className="text-xl font-bold mb-2 truncate group-hover:text-blue-600 transition-colors">
-                      {product.title}
-                    </h3>
-                  </Link>
+                          {product.title}
+                        </h3>
+                      </Link>
                   <p className="text-gray-600 mb-4 line-clamp-2 text-sm leading-relaxed">
-                    {product.description}
-                  </p>
-                </div>
+                        {product.description}
+                      </p>
+                    </div>
                 <div className="flex justify-between items-center mt-4 pt-4 border-t">
                   <span className="text-2xl font-bold text-blue-600">
                     ${product.price}
-                  </span>
-                  <Link 
-                    to={`/product/${product.id}`} 
+                      </span>
+                      <Link 
+                        to={`/product/${product.id}`} 
                     className="bg-blue-600 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors"
-                  >
-                    View Details
-                  </Link>
-                </div>
+                      >
+                        VIEW DETAILS
+                      </Link>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            )}
+          </>
         )}
       </main>
     </div>
