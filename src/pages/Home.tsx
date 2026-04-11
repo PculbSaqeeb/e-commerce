@@ -10,6 +10,7 @@ export default function Home() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [totalItems, setTotalItems] = useState<number>(0);
 
   const [searchParams, setSearchParams] = useSearchParams();
   
@@ -30,7 +31,7 @@ export default function Home() {
     const fetchCategories = async () => {
       try {
         const data = await productService.getCategories();
-        const categoriesWithSlugs = data.slice(0, 6).map(cat => ({
+        const categoriesWithSlugs = data.slice(0, 7).map(cat => ({
           ...cat,
           slug: cat.slug || slugify(cat.name)
         }));
@@ -56,7 +57,9 @@ export default function Home() {
           categoryId = matchedCategory?.id;
         }
 
-        // Calculate offset for API (e.g., Page 2 starts at item 10)
+        const count = await productService.getProductsCount(categoryId);
+        setTotalItems(count);
+
         const offset = (currentPage - 1) * ITEMS_PER_PAGE;
 
         const data = await productService.getProducts(categoryId, offset, ITEMS_PER_PAGE);
@@ -251,7 +254,7 @@ export default function Home() {
             )}
 
             {/* Pagination Controls */}
-            {products.length > 0 && (
+            {totalItems > ITEMS_PER_PAGE && (
               <div className="mt-16 flex justify-center items-center gap-4">
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}
@@ -262,10 +265,8 @@ export default function Home() {
                 </button>
 
                 <div className="flex items-center gap-2">
-                  {[...Array(5)].map((_, i) => {
+                  {[...Array(Math.ceil(totalItems / ITEMS_PER_PAGE))].map((_, i) => {
                     const pageNum = i + 1;
-                    // For a simple beginner version, we'll just show 5 pages
-                    // since we don't know the exact total from the API easily
                     return (
                       <button
                         key={pageNum}
@@ -284,7 +285,8 @@ export default function Home() {
 
                 <button
                   onClick={() => handlePageChange(currentPage + 1)}
-                  className="p-2 rounded-xl border bg-white text-gray-600 hover:bg-gray-50 transition-all"
+                  disabled={currentPage >= Math.ceil(totalItems / ITEMS_PER_PAGE)}
+                  className="p-2 rounded-xl border bg-white text-gray-600 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                 >
                   <ChevronRight size={24} />
                 </button>

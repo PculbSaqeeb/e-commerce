@@ -25,6 +25,22 @@ export const productService = {
     }
   },
 
+  getProductsCount: async (categoryId?: number): Promise<number> => {
+    try {
+      let url = `${BASE_URL}/products`;
+      if (categoryId) {
+        url += `?categoryId=${categoryId}`;
+      }
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Failed to fetch count');
+      const data = await response.json();
+      return data.length;
+    } catch (error) {
+      console.error('Error in getProductsCount:', error);
+      return 0;
+    }
+  },
+
   getCategories: async (): Promise<Category[]> => {
     try {
       const response = await fetch(`${BASE_URL}/categories`);
