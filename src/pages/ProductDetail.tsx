@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Product } from '../types/product';
 import { productService } from '../services/productService';
-import { ArrowLeft, ShoppingCart, Star } from 'lucide-react';
+import { ArrowLeft, ShoppingCart } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { DetailSkeleton } from '../components/SkeletonLoaders';
 
 export default function ProductDetail() {
   // Get the product ID from the URL params
@@ -37,11 +38,7 @@ export default function ProductDetail() {
   }, [id]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <p className="text-xl text-gray-600">Loading product details...</p>
-      </div>
-    );
+    return <DetailSkeleton />;
   }
 
   if (error || !product) {
