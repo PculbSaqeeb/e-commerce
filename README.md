@@ -8,8 +8,9 @@ A professional, high-performance e-commerce storefront built with **React**, **T
 
 ### 🛍️ Smart Product Discovery
 - **Dynamic Grid & Filtering**: Real-time product fetching with human-readable category slugs (e.g., `?category=electronics`) for SEO Excellence.
-- **Price Sorting**: High-performance client-side sorting (Price: Low/High).
+- **Price Sorting**: High-performance client-side sorting with **semantic labeling** for better accessibility.
 - **Intelligent Pagination**: Advanced **Ellipsis Logic** (e.g., `1 2 ... 10`) ensures the navigation bar remains clean and responsive on all devices without horizontal overflow.
+- **LCP Optimization**: Strategic use of `fetchPriority="high"` and `loading="eager"` for the hero banner to ensure near-instant visual delivery.
 
 ### 💳 Checkout Success Lifecycle
 - **Payment Simulation**: Realistic checkout flow with "Processing" states and a timed delay (1.2s) to mimic payment gateway integration.
@@ -25,11 +26,11 @@ A professional, high-performance e-commerce storefront built with **React**, **T
 - **Mobile-First Excellence**: Specialized vertical stacking for cart items and optimized layouts for iPad/Tablet portrait viewports.
 - **Scroll Stability**: Uses modern CSS **Dynamic Viewport Units (`100dvh`)** to handle mobile browser bars correctly, preventing the "unreachable content" bug common in standard CSS.
 - **Smooth Inertia Scrolling**: Optimized for iOS Safari with native-feeling momentum scrolling.
-- **Skeleton Loaders**: Custom pulsing placeholders for both Products and Filter Categories to minimize perceived latency.
+- **Skeleton Loaders**: Custom pulsing placeholders for Products, Categories, and **Section Titles** to eliminate Cumulative Layout Shift (CLS).
+- **Polished Header**: High-fidelity cart navigation with group-hover animations and theme-aware persistent badges.
 
 ### 🔧 Infrastructure & Deployment
-- **SPA Routing Fix**: Includes `vercel.json` with rewrite rules to ensure seamless navigation and direct page refreshes on production environments (resolving 404 errors on deep links).
-- **SEO Ready**: Optimized meta descriptions and semantic HTML5 structure.
+- **SPA Routing Fix**: Includes `vercel.json` with rewrite rules to ensure seamless navigation and direct page refreshes on production environments.
 
 ---
 
@@ -69,6 +70,16 @@ npm install -g pnpm
    pnpm run dev
    ```
    Open [http://localhost:5173](http://localhost:5173).
+
+3. **Build for Production**:
+   ```bash
+   pnpm run build
+   ```
+
+4. **Start Production Preview**:
+   ```bash
+   pnpm start
+   ```
 
 ---
 
