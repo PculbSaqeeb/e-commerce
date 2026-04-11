@@ -3,12 +3,13 @@ import { Product, Category } from '../types/product';
 import { productService } from '../services/productService';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Filter, ChevronLeft, ChevronRight } from 'lucide-react';
-import { ProductSkeleton } from '../components/SkeletonLoaders';
+import { ProductSkeleton, CategorySkeleton } from '../components/SkeletonLoaders';
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [categoriesLoading, setCategoriesLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [totalItems, setTotalItems] = useState<number>(0);
 
@@ -30,6 +31,7 @@ export default function Home() {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
+        setCategoriesLoading(true);
         const data = await productService.getCategories();
         const categoriesWithSlugs = data.slice(0, 7).map(cat => ({
           ...cat,
@@ -38,6 +40,8 @@ export default function Home() {
         setCategories(categoriesWithSlugs);
       } catch (err) {
         console.error('Failed to fetch categories:', err);
+      } finally {
+        setCategoriesLoading(false);
       }
     };
     fetchCategories();
@@ -149,31 +153,35 @@ export default function Home() {
         {/* Filter & Sort Bar */}
         <div className="bg-white dark:bg-gray-900 p-4 rounded-3xl shadow-sm border dark:border-gray-800 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-colors">
           {/* Categories */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
-            <button 
-              onClick={() => handleCategoryClick(null)}
-              className={`px-5 py-2 rounded-full text-sm font-bold transition-all whitespace-nowrap ${
-                !currentCategorySlug 
-                  ? 'bg-blue-600 text-white shadow-md' 
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
-              }`}
-            >
-              All Products
-            </button>
-            {categories.map((cat) => (
+          {categoriesLoading ? (
+            <CategorySkeleton />
+          ) : (
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
               <button 
-                key={cat.id}
-                onClick={() => handleCategoryClick(cat)}
+                onClick={() => handleCategoryClick(null)}
                 className={`px-5 py-2 rounded-full text-sm font-bold transition-all whitespace-nowrap ${
-                  currentCategorySlug === (cat.slug || slugify(cat.name)) 
+                  !currentCategorySlug 
                     ? 'bg-blue-600 text-white shadow-md' 
                     : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
                 }`}
               >
-                {cat.name}
+                All Products
               </button>
-            ))}
-          </div>
+              {categories.map((cat) => (
+                <button 
+                  key={cat.id}
+                  onClick={() => handleCategoryClick(cat)}
+                  className={`px-5 py-2 rounded-full text-sm font-bold transition-all whitespace-nowrap ${
+                    currentCategorySlug === (cat.slug || slugify(cat.name)) 
+                      ? 'bg-blue-600 text-white shadow-md' 
+                      : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
+                  }`}
+                >
+                  {cat.name}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Sort Dropdown */}
           <div className="flex items-center gap-3 min-w-[200px]">
