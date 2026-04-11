@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Product, Category } from '../types/product';
 import { productService } from '../services/productService';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Filter } from 'lucide-react';
+import { Filter, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -14,6 +14,8 @@ export default function Home() {
   
   const currentCategorySlug = searchParams.get('category'); 
   const currentSort = searchParams.get('sort') || 'default';
+  const currentPage = parseInt(searchParams.get('page') || '1');
+  const ITEMS_PER_PAGE = 9;
 
   const slugify = (text: string) => {
     return text
@@ -46,13 +48,17 @@ export default function Home() {
       try {
         setLoading(true);
         
+        // Find category ID from slug
         let categoryId: number | undefined = undefined;
         if (currentCategorySlug) {
           const matchedCategory = categories.find(c => c.slug === currentCategorySlug);
           categoryId = matchedCategory?.id;
         }
 
-        const data = await productService.getProducts(categoryId);
+        // Calculate offset for API (e.g., Page 2 starts at item 10)
+        const offset = (currentPage - 1) * ITEMS_PER_PAGE;
+
+        const data = await productService.getProducts(categoryId, offset, ITEMS_PER_PAGE);
         setProducts(data);
         setError(null);
       } catch (err) {
@@ -64,7 +70,7 @@ export default function Home() {
     };
 
     fetchProducts();
-  }, [currentCategorySlug, categories]); 
+  }, [currentCategorySlug, categories, currentPage]); 
 
   const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const value = e.target.value;
@@ -84,7 +90,22 @@ export default function Home() {
     } else {
       newParams.set('category', category.slug || slugify(category.name));
     }
+    // Always reset to page 1 when category changes
+    newParams.set('page', '1');
     setSearchParams(newParams);
+  };
+
+  const handlePageChange = (newPage: number) => {
+    if (newPage < 1) return;
+    const newParams = new URLSearchParams(searchParams);
+    newParams.set('page', newPage.toString());
+    setSearchParams(newParams);
+
+    // Scroll specifically to the product section start
+    const section = document.getElementById('shop-main');
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   const sortedProducts = [...products].sort((a, b) => {
@@ -120,7 +141,7 @@ export default function Home() {
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto py-12 px-4">
+      <main id="shop-main" className="max-w-7xl mx-auto py-12 px-4">
         {/* Filter & Sort Bar */}
         <div className="bg-white p-4 rounded-3xl shadow-sm border mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           {/* Categories */}
@@ -223,6 +244,47 @@ export default function Home() {
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {/* Pagination Controls */}
+            {products.length > 0 && (
+              <div className="mt-16 flex justify-center items-center gap-4">
+                <button
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  className="p-2 rounded-xl border bg-white text-gray-600 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                >
+                  <ChevronLeft size={24} />
+                </button>
+
+                <div className="flex items-center gap-2">
+                  {[...Array(5)].map((_, i) => {
+                    const pageNum = i + 1;
+                    // For a simple beginner version, we'll just show 5 pages
+                    // since we don't know the exact total from the API easily
+                    return (
+                      <button
+                        key={pageNum}
+                        onClick={() => handlePageChange(pageNum)}
+                        className={`w-10 h-10 rounded-xl font-bold transition-all ${
+                          currentPage === pageNum
+                            ? 'bg-blue-600 text-white shadow-lg'
+                            : 'bg-white text-gray-600 border hover:bg-gray-50'
+                        }`}
+                      >
+                        {pageNum}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  className="p-2 rounded-xl border bg-white text-gray-600 hover:bg-gray-50 transition-all"
+                >
+                  <ChevronRight size={24} />
+                </button>
               </div>
             )}
           </>
