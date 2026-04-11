@@ -1,36 +1,95 @@
-# E‑Commerce Frontend
+# 🛒 E-Shop: Modern E-Commerce Storefront
 
-Vite + React + TypeScript + Tailwind CSS scaffold.
+A professional, high-performance e-commerce storefront built with **React**, **TypeScript**, and **Vite**. This project demonstrates industry-standard practices including global state management, URL-synchronized filtering, dynamic pagination, and robust production-ready responsive design.
 
-## Quick start
+---
 
-Install dependencies (choose one):
+## 🚀 Pro Features
 
-npm:
+### 🛍️ Smart Product Discovery
+- **Dynamic Grid & Filtering**: Real-time product fetching with human-readable category slugs (e.g., `?category=electronics`) for SEO Excellence.
+- **Price Sorting**: High-performance client-side sorting (Price: Low/High).
+- **Intelligent Pagination**: Advanced **Ellipsis Logic** (e.g., `1 2 ... 10`) ensures the navigation bar remains clean and responsive on all devices without horizontal overflow.
+
+### 💳 Checkout Success Lifecycle
+- **Payment Simulation**: Realistic checkout flow with "Processing" states and a timed delay (1.2s) to mimic payment gateway integration.
+- **High-Fidelity Success Modal**: A glassmorphic, animated modal featuring dynamic Order ID generation.
+- **Automated Cleanup**: The application automatically clears the cart persistence and handles session management post-purchase.
+- **Smart Navigation**: Automatic redirection to the Home page after a successful order is placed.
+
+### 🌓 Professional Theme Engine
+- **Dark & Light Mode**: A persistent theme engine with `localStorage` synchronization.
+- **Theme-Aware UI**: Skeleton loaders, toast notifications, and modals all adapt dynamically to the users preferred theme.
+
+### 📱 Responsive Design & UX Stability
+- **Mobile-First Excellence**: Specialized vertical stacking for cart items and optimized layouts for iPad/Tablet portrait viewports.
+- **Scroll Stability**: Uses modern CSS **Dynamic Viewport Units (`100dvh`)** to handle mobile browser bars correctly, preventing the "unreachable content" bug common in standard CSS.
+- **Smooth Inertia Scrolling**: Optimized for iOS Safari with native-feeling momentum scrolling.
+- **Skeleton Loaders**: Custom pulsing placeholders for both Products and Filter Categories to minimize perceived latency.
+
+### 🔧 Infrastructure & Deployment
+- **SPA Routing Fix**: Includes `vercel.json` with rewrite rules to ensure seamless navigation and direct page refreshes on production environments (resolving 404 errors on deep links).
+- **SEO Ready**: Optimized meta descriptions and semantic HTML5 structure.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework**: [React 18](https://reactjs.org/)
+- **Build Tool**: [Vite](https://vitejs.dev/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **State Management**: React Context API
+- **Routing**: [React Router](https://reactrouter.com/)
+- **Notifications**: [React Toastify](https://fkhadra.github.io/react-toastify/)
+- **Testing**: [Playwright](https://playwright.dev/)
+
+---
+
+## 📦 Getting Started
+
+### Prerequisites
+Ensure you have [Node.js](https://nodejs.org/) installed and **pnpm** as your package manager.
 
 ```bash
-npm install
-npm run dev
+npm install -g pnpm
 ```
 
-pnpm:
+### Installation & Development
+
+1. **Clone & Install**:
+   ```bash
+   git clone <your-repo-url>
+   cd e-commerce
+   pnpm install
+   ```
+
+2. **Start Development**:
+   ```bash
+   pnpm run dev
+   ```
+   Open [http://localhost:5173](http://localhost:5173).
+
+---
+
+## 🧪 E2E Quality Assurance
+
+We use **Playwright** for a comprehensive test suite covering:
+- Homepage loading & grid verification (with latency resilience).
+- Full "Add to Cart" and Checkout navigation logic.
+- URL state persistence for categories and sorting.
 
 ```bash
-pnpm install
-pnpm dev
+pnpm test:e2e       # Run terminal tests
+pnpm test:e2e:ui    # Visual interaction mode
 ```
 
-yarn:
+---
 
-```bash
-yarn
-yarn dev
-```
+## 📂 Project Structure
 
-Build:
-
-```bash
-npm run build
-npm run preview
-```
-
+- `src/components`: Glassmorphic UI components, Skeleton loaders, and Layout elements.
+- `src/context`: Global state (Cart, Theme) with persistence logic.
+- `src/pages`: Feature-rich pages (Home, Cart, ProductDetail).
+- `src/services`: API abstraction layer (Platzi Fake Store API).
+- `vercel.json`: Production deployment and routing configuration.
