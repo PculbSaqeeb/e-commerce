@@ -73,7 +73,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {products.map((product) => (
               <div key={product.id} className="bg-white p-6 rounded-3xl shadow-sm border flex flex-col group hover:shadow-xl transition-all duration-300">
-                <Link to={`/product/${product.id}/details`} className="w-full h-64 bg-gray-50 mb-4 rounded-2xl overflow-hidden block">
+                <Link to={`/product/${product.id}`} className="w-full h-64 bg-gray-50 mb-4 rounded-2xl overflow-hidden block">
                   <img 
                     src={product.images[0]} 
                     alt={product.title} 
@@ -84,7 +84,7 @@ export default function Home() {
                   />
                 </Link>
                 <div className="flex-grow">
-                  <Link to={`/product/${product.id}/details`} className="block">
+                  <Link to={`/product/${product.id}`} className="block">
                     <h3 className="text-xl font-bold mb-2 truncate group-hover:text-blue-600 transition-colors">
                       {product.title}
                     </h3>
@@ -98,7 +98,7 @@ export default function Home() {
                     ${product.price}
                   </span>
                   <Link 
-                    to={`/product/${product.id}/details`} 
+                    to={`/product/${product.id}`} 
                     className="bg-blue-600 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors"
                   >
                     View Details
