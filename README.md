@@ -65,18 +65,24 @@ npm install -g pnpm
    pnpm install
    ```
 
-2. **Start Development**:
+2. **Environment Setup**:
+   Create a `.env` file in the root directory and add the public API base URL:
+   ```bash
+   VITE_API_BASE_URL=https://api.escuelajs.co/api/v1
+   ```
+
+3. **Start Development**:
    ```bash
    pnpm run dev
    ```
    Open [http://localhost:5173](http://localhost:5173).
 
-3. **Build for Production**:
+4. **Build for Production**:
    ```bash
    pnpm run build
    ```
 
-4. **Start Production Preview**:
+5. **Start Production Preview**:
    ```bash
    pnpm start
    ```
