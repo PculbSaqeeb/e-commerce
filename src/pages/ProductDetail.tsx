@@ -77,8 +77,8 @@ export default function ProductDetail() {
               />
             </div>
 
-            <div className="p-6 sm:p-10 lg:p-16 flex flex-col justify-center">
-              <div className="max-w-xl">
+            <div className="p-6 sm:p-10 lg:p-16 flex flex-col justify-center text-center lg:text-left">
+              <div className="max-w-xl sm:mx-auto lg:mx-0">
                 <span className="inline-block px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-widest mb-4 sm:mb-6">
                   {product.category.name}
                 </span>
@@ -90,7 +90,7 @@ export default function ProductDetail() {
                   ${product.price.toLocaleString()}
                 </p>
                 
-                <div className="border-t border-b dark:border-gray-800 py-6 sm:py-8 mb-8 sm:mb-10">
+                <div className="border-t border-b dark:border-gray-800 py-6 sm:py-8 mb-8 sm:mb-10 text-left">
                   <h3 className="text-lg font-bold text-gray-800 dark:text-gray-200 mb-3">Description</h3>
                   <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm sm:text-base">
                     {product.description}
