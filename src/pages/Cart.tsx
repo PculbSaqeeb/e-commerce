@@ -1,10 +1,15 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { ShoppingCart, ArrowLeft, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ShoppingCart, ArrowLeft, Trash2, Loader2 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import CheckoutSuccessModal from '../components/CheckoutSuccessModal';
 
 export default function Cart() {
-  const { cart, updateQuantity, removeToCart } = useCart();
+  const { cart, updateQuantity, removeToCart, clearCart } = useCart();
+  const navigate = useNavigate();
+  
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
 
   const subtotal = cart.reduce(
     (acc, item) => acc + item.price * item.quantity, 
@@ -19,6 +24,26 @@ export default function Cart() {
     updateQuantity(id, -1);
   };
 
+  const handleCheckout = () => {
+    if (cart.length === 0) return;
+    
+    setIsProcessing(true);
+  
+    // Simulate a payment processing delay
+    setTimeout(() => {
+      setIsProcessing(false);
+      setShowSuccess(true);
+      
+      // Clear the cart state and localStorage
+      clearCart();
+
+      // Redirect home after viewing the success message (4.5s delay)
+      setTimeout(() => {
+        navigate('/');
+      }, 4500);
+    }, 1200);
+  };
+
   return (
     <div className="bg-gray-50 dark:bg-gray-950 min-h-screen py-12 px-4 md:px-8 transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
@@ -30,7 +55,7 @@ export default function Cart() {
           <h1 className="text-3xl font-extrabold text-gray-900 dark:text-white">Your Shopping Cart</h1>
         </div>
 
-        {cart.length === 0 ? (
+        {cart.length === 0 && !showSuccess ? (
           <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-sm border dark:border-gray-800 p-12 text-center max-w-2xl mx-auto transition-colors">
             <div className="flex justify-center mb-6">
               <div className="w-24 h-24 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center">
@@ -49,7 +74,9 @@ export default function Cart() {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          <>
+            {!showSuccess && (
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             <div className="lg:col-span-2 space-y-6">
               {cart.map((item) => (
                 <div key={item.id} className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row items-center gap-6 group hover:shadow-sm transition-all">
@@ -132,12 +159,26 @@ export default function Cart() {
                   </div>
                 </div>
 
-                <button className="w-full mt-10 bg-blue-600 hover:bg-blue-700 dark:hover:bg-blue-500 text-white py-4 rounded-2xl text-lg font-bold transition-all shadow-lg shadow-blue-100 dark:shadow-none hover:translate-y-[-2px] active:translate-y-[0]">
-                  Proceed to Checkout
-                </button>
+                  <button 
+                    onClick={handleCheckout}
+                    disabled={isProcessing}
+                    className="w-full mt-10 bg-blue-600 hover:bg-blue-700 dark:hover:bg-blue-500 text-white py-4 rounded-2xl text-lg font-bold transition-all shadow-lg shadow-blue-100 dark:shadow-none hover:translate-y-[-2px] active:translate-y-[0] disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  >
+                    {isProcessing ? (
+                      <>
+                        <Loader2 className="animate-spin" size={24} />
+                        Processing...
+                      </>
+                    ) : (
+                      'Proceed to Checkout'
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
+            )}
+            {showSuccess && <CheckoutSuccessModal />}
+          </>
         )}
       </div>
     </div>
