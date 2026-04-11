@@ -1,11 +1,15 @@
-import { Product } from '../types/product';
+import { Product, Category } from '../types/product';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const productService = {
-  getProducts: async (): Promise<Product[]> => {
+  getProducts: async (categoryId?: number): Promise<Product[]> => {
     try {
-      const response = await fetch(`${BASE_URL}/products?limit=500`);
+      const url = categoryId 
+        ? `${BASE_URL}/products?categoryId=${categoryId}` 
+        : `${BASE_URL}/products?limit=50`;
+        
+      const response = await fetch(url);
       
       if (!response.ok) {
         throw new Error('Failed to fetch products');
@@ -14,6 +18,19 @@ export const productService = {
       return data;
     } catch (error) {
       console.error('Error in getProducts service:', error);
+      throw error;
+    }
+  },
+
+  getCategories: async (): Promise<Category[]> => {
+    try {
+      const response = await fetch(`${BASE_URL}/categories`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch categories');
+      }
+      return await response.json();
+    } catch (error) {
+      console.error('Error in getCategories service:', error);
       throw error;
     }
   },
