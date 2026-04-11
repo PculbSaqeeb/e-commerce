@@ -57,3 +57,9 @@ export const CategorySkeleton = () => (
     ))}
   </div>
 );
+
+export const TitleSkeleton = () => (
+  <div className="py-1">
+    <Skeleton width="16rem" height="2.25rem" borderRadius="0.5rem" />
+  </div>
+);
