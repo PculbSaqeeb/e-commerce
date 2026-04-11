@@ -10,6 +10,7 @@ interface CartContextType {
   addToCart: (product: Product) => void;
   removeToCart: (id: number) => void;
   updateQuantity: (id: number, quantity: number) => void;
+  clearCart: () => void;
   totalItems: number;
 }
 
@@ -66,6 +67,11 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({
     }
   };
 
+  const clearCart = () => {
+    setCart([]);
+    localStorage.removeItem("cart");
+  };
+
   let totalItems = 0;
   for (let i = 0; i < cart.length; i++) {
     totalItems += cart[i].quantity;
@@ -78,6 +84,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({
         addToCart,
         removeToCart,
         updateQuantity,
+        clearCart,
         totalItems,
       }}
     >
