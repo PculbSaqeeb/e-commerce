@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function CheckoutSuccessModal() {
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-y-auto">
       <div className="absolute inset-0 bg-gray-950/40 backdrop-blur-sm animate-in fade-in duration-500" />
       
       <div className="relative bg-white dark:bg-gray-900 w-full max-w-md rounded-[2.5rem] shadow-2xl p-10 text-center animate-in zoom-in-95 duration-300 transition-all border dark:border-gray-800">
