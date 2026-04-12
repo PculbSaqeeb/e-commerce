@@ -50,8 +50,9 @@ A professional, high-performance e-commerce storefront built with **React**, **T
 ## 📦 Getting Started
 
 ### Prerequisites
-Ensure you have [Node.js](https://nodejs.org/) installed and **pnpm** as your package manager.
+Ensure you have [Node.js](https://nodejs.org/) installed. You can use either **npm** or **pnpm** (recommended) as your package manager.
 
+If you prefer using **pnpm** but don't have it installed yet, run:
 ```bash
 npm install -g pnpm
 ```
@@ -62,7 +63,12 @@ npm install -g pnpm
    ```bash
    git clone <your-repo-url>
    cd e-commerce
+   
+   # Using pnpm
    pnpm install
+   
+   # Using npm
+   npm install
    ```
 
 2. **Environment Setup**:
@@ -73,18 +79,30 @@ npm install -g pnpm
 
 3. **Start Development**:
    ```bash
+   # Using pnpm
    pnpm run dev
+   
+   # Using npm
+   npm run dev
    ```
    Open [http://localhost:5173](http://localhost:5173).
 
 4. **Build for Production**:
    ```bash
+   # Using pnpm
    pnpm run build
+   
+   # Using npm
+   npm run build
    ```
 
 5. **Start Production Preview**:
    ```bash
-   pnpm start
+   # Using pnpm
+   pnpm run start
+   
+   # Using npm
+   npm run start
    ```
 
 ---
@@ -97,8 +115,13 @@ We use **Playwright** for a comprehensive test suite covering:
 - URL state persistence for categories and sorting.
 
 ```bash
+# Using pnpm
 pnpm test:e2e       # Run terminal tests
 pnpm test:e2e:ui    # Visual interaction mode
+
+# Using npm
+npm run test:e2e    # Run terminal tests
+npm run test:e2e:ui # Visual interaction mode
 ```
 
 ---
